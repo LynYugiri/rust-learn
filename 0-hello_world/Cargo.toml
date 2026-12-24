@@ -1,0 +1,17 @@
+[package]
+name = "hello_world"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+# panic 时不展开栈（unwind），直接 abort 进程
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = "z"      # 以体积为目标优化
+lto = true           # 全量 LTO，跨 crate 内联/裁剪
+codegen-units = 1    # 单 codegen unit，给优化器更多全局视野
+strip = true         # 去掉符号表/调试信息
